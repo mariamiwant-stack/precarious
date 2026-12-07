@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#130d19" />
+  <title>Precarious — Неси, не урони</title>
+</head>
+<body>
+  <div id="app">
+    <div id="viewport"></div>
+    <div id="damage-flash"></div>
+    <div id="slowmo"><span>СПАСАЙ БАБУЛЮ!</span></div>
+
+    <header id="hud" class="hidden">
+      <div class="hud-chip"><b id="level-number">01</b> · <span id="level-name">ПРИХОЖАЯ</span></div>
+      <div id="grandma-meter"><label>НЕРВЫ БАБУШКИ <b id="nerves-value">100%</b></label><div><i id="nerves-fill"></i></div></div>
+      <div class="hud-chip">ВРЕМЯ <b id="timer">0.0</b> · FPS <b id="fps">60</b></div>
+    </header>
+
+    <aside id="chaos" class="hidden">
+      <div><span>УЩЕРБ</span><b id="damage-value">0 ₽</b></div>
+      <div><span>КОМБО</span><b id="combo-value">×1</b></div>
+      <small id="director-status">РЕЖИССЁР НАБЛЮДАЕТ</small>
+    </aside>
+    <div id="event-feed"></div>
+    <div id="subtitle"></div>
+
+    <section id="menu" class="screen">
+      <div class="menu-shell">
+        <p class="eyebrow">RAPIER PHYSICS · PRODUCTION SLICE</p>
+        <h1>НЕСИ,<br><span>НЕ УРОНИ</span></h1>
+        <p class="pitch">Тяжёлый диван. Невозмутимая бабушка. Квартира, которую уже поздно страховать.</p>
+        <div class="music-select">
+          <label for="level">ВЫБОР УРОВНЯ</label>
+          <select id="level">
+            <option value="0">01 · Прихожая — телевизор написал завещание</option>
+            <option value="1">02 · Кухня — сервиз против дивана</option>
+            <option value="2">03 · Кладовка — весь хлам ещё пригодится</option>
+            <option value="3">04 · Лестница — лифт умер при Брежневе</option>
+            <option value="4">05 · Двор и газель — дачный рывок</option>
+          </select>
+        </div>
+        <div class="music-select">
+          <label for="track">САУНДТРЕК КАТАСТРОФЫ</label>
+          <select id="track">
+            <option value="auto">Авто: музыка меняется по ситуации</option>
+            <option value="0">Кривая полька</option>
+            <option value="1">Сервиз-фанк</option>
+            <option value="2">Диско хлама</option>
+            <option value="3">Марш паники</option>
+            <option value="4">Дачный рейв</option>
+          </select>
+        </div>
+        <div class="menu-actions">
+          <button id="play-coop">ИГРАТЬ ВДВОЁМ</button>
+          <button id="play-solo" class="secondary">СОЛО С СЕРЁГОЙ-БОТОМ</button>
+          <button id="open-settings" class="icon-button" aria-label="Настройки">⚙</button>
+        </div>
+        <div class="controls">
+          <div><b class="p1">МАРК</b><span>A/D идти · W прыжок · S взять/бросить · Q/E высота</span></div>
+          <div><b class="p2">СЕРЁГА</b><span>←/→ идти · ↑ прыжок · ↓ взять/бросить · Num1/Num3 высота</span></div>
+          <div><b>ГЕЙМПАДЫ</b><span>Стик идти · A прыжок · X взять · триггеры высота · вибрация</span></div>
+        </div>
+        <p class="hotkeys">R — рестарт · P — повтор · O — настройки · M — звук · Esc — меню</p>
+      </div>
+    </section>
+
+    <section id="settings" class="modal hidden">
+      <div class="modal-card">
+        <button id="close-settings" class="close">×</button>
+        <p class="eyebrow">МИКШЕР И УПРАВЛЕНИЕ</p>
+        <h2>Настройки</h2>
+        <label>Музыка <output id="music-out"></output><input id="music-volume" type="range" min="0" max="100"></label>
+        <label>Реплики бабушки <output id="voice-out"></output><input id="voice-volume" type="range" min="0" max="100"></label>
+        <label>Скорость реплик <output id="speed-out"></output><input id="voice-speed" type="range" min="70" max="140" step="5"></label>
+        <label>Интенсивность камеры <output id="camera-out"></output><input id="camera-shake" type="range" min="0" max="100"></label>
+        <label class="toggle"><input id="subtitles" type="checkbox"> Крупные субтитры реплик</label>
+        <label class="toggle"><input id="quality" type="checkbox"> Высокое качество теней</label>
+        <button id="reset-settings" class="secondary">СБРОСИТЬ</button>
+      </div>
+    </section>
+
+    <section id="result" class="screen hidden">
+      <div class="result-card">
+        <p class="eyebrow">СТРАХОВОЙ ПРОТОКОЛ</p>
+        <h2 id="result-title">БАБУШКА ДОСТАВЛЕНА</h2>
+        <div id="grade">A</div>
+        <div class="result-stats">
+          <span>Время <b id="result-time">0.0</b></span>
+          <span>Ущерб <b id="result-damage">0 ₽</b></span>
+          <span>Нервы <b id="result-nerves">100%</b></span>
+        </div>
+        <div id="damage-list"></div>
+        <div class="menu-actions"><button id="again">ЕЩЁ РАЗ</button><button id="back-menu" class="secondary">В МЕНЮ</button></div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

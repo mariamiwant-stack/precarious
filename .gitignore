@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+*.log
+.vite/
+.vite.pid
+coverage/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+*.tsbuildinfo
